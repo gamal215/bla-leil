@@ -5508,6 +5508,20 @@ body {
   font-size: 23px;
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+
+/* ==== لمسة جرافيك: عمق وضوء على المشهد والأزرار ==== */
+.nl-wrap{position:relative}
+.nl-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 34%,rgba(8,5,12,.52) 100%),
+             linear-gradient(180deg,rgba(255,204,138,.10) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,.40) 100%)}
+.nl-pad{position:relative;z-index:6}
+.nl-btn{border:1px solid rgba(255,226,182,.30)!important;
+  background-image:radial-gradient(circle at 34% 26%,rgba(255,238,204,.30),rgba(255,178,108,.10) 46%,rgba(18,11,7,.58) 100%)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,242,216,.34)!important;
+  transition:transform .09s ease,box-shadow .12s ease!important}
+.nl-btn:active{transform:scale(.95)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,242,216,.22)!important}
+
 </style><script id="fillfix">(function(){
   function fit(){
     var c=document.querySelector('canvas'); if(!c) return;
