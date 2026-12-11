@@ -5512,16 +5512,19 @@ body {
 /* ==== لمسة جرافيك: عمق وضوء على المشهد والأزرار ==== */
 .nl-wrap{position:relative}
 .nl-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;
-  background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 34%,rgba(8,5,12,.52) 100%),
-             linear-gradient(180deg,rgba(255,204,138,.10) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,.40) 100%)}
+  background:radial-gradient(ellipse at 50% 34%,rgba(0,0,0,0) 24%,rgba(6,4,10,.62) 100%),
+             linear-gradient(180deg,rgba(255,196,120,.16) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.50) 100%)}
 .nl-pad{position:relative;z-index:6}
-.nl-btn{border:1px solid rgba(255,226,182,.30)!important;
-  background-image:radial-gradient(circle at 34% 26%,rgba(255,238,204,.30),rgba(255,178,108,.10) 46%,rgba(18,11,7,.58) 100%)!important;
-  box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,242,216,.34)!important;
+.nl-btn{border:1px solid rgba(255,226,182,.34)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,240,214,.30),inset 0 -7px 14px rgba(0,0,0,.45)!important;
   transition:transform .09s ease,box-shadow .12s ease!important}
-.nl-btn:active{transform:scale(.95)!important;
-  box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,242,216,.22)!important}
-
+.nl-btn:active{transform:scale(.94)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 3px 8px rgba(0,0,0,.55)!important}
+.nl-btn-primary{background-image:radial-gradient(circle at 38% 24%,rgba(255,214,168,.55),rgba(226,96,54,.35) 42%,rgba(104,30,14,.92) 100%)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 0 2px rgba(255,196,140,.22),inset 0 2px 3px rgba(255,226,196,.45),inset 0 -7px 14px rgba(60,10,0,.6)!important}
+.nl-btn-jump{background-image:radial-gradient(circle at 38% 24%,rgba(196,246,255,.5),rgba(58,150,172,.4) 44%,rgba(14,58,72,.92) 100%)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 2px rgba(160,226,240,.20),inset 0 2px 3px rgba(214,248,255,.40),inset 0 -7px 14px rgba(0,30,40,.6)!important}
+.nl-btn-small{background-image:radial-gradient(circle at 38% 24%,rgba(255,240,214,.28),rgba(120,96,66,.18) 46%,rgba(20,14,9,.9) 100%)!important}
 </style><script id="fillfix">(function(){
   function fit(){
     var c=document.querySelector('canvas'); if(!c) return;
