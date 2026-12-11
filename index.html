@@ -20267,7 +20267,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         const pw = ctx.measureText(txt).width + 26;
         const ph = 34;
         const px = VW / 2 - pw / 2;
-        const py = VTOP + 100;
+        const py = VTOP + VH * 0.735;
         ctx.globalAlpha = a * 0.88;
         ctx.fillStyle = "rgba(12,10,8,0.84)";
         ctx.beginPath();
@@ -20660,6 +20660,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         toast.t = Math.max(0, toast.t - dt3);
         const target = Math.max(0, Math.min(RW - VW, P2.x + P2.w / 2 - VW / 2));
         camX += (target - camX) * Math.min(1, 8 * dt3);
+        const tgtY = Math.max(-4000, Math.min(0, P2.y + P2.h / 2 - 0.58 * VH));
+        camY += (tgtY - camY) * Math.min(1, 4 * dt3);
+        VTOP = camY; VB = camY + VH;
         if (draughtG && ac) {
           const ddx = P2.x + P2.w / 2 - 716;
           const ddy = P2.y + P2.h / 2 - 197;
