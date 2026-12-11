@@ -18184,6 +18184,59 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       white[key] = c;
       return c;
     }
+    const POSTER = {};
+    const RAMP = [
+      [10, 10, 16], [27, 34, 51], [52, 54, 76], [90, 70, 50],
+      [138, 102, 66], [189, 144, 88], [232, 193, 132], [251, 240, 210]
+    ];
+    let RLUT = null;
+    function buildRamp() {
+      if (RLUT) return RLUT;
+      const steps = 14;
+      RLUT = new Uint8Array(256 * 3);
+      for (let l = 0; l < 256; l++) {
+        const q = Math.round((l / 255) * (steps - 1)) / (steps - 1);
+        const t = q * (RAMP.length - 1);
+        const i = Math.min(RAMP.length - 2, Math.floor(t));
+        const f = t - i;
+        const a = RAMP[i], b = RAMP[i + 1];
+        RLUT[l * 3] = a[0] + (b[0] - a[0]) * f;
+        RLUT[l * 3 + 1] = a[1] + (b[1] - a[1]) * f;
+        RLUT[l * 3 + 2] = a[2] + (b[2] - a[2]) * f;
+      }
+      return RLUT;
+    }
+    function poster(src, key) {
+      if (POSTER[key]) return POSTER[key];
+      if (!ok(src)) return null;
+      const w = src.naturalWidth, h = src.naturalHeight;
+      const c = mk(w, h);
+      const g = c.getContext("2d");
+      g.drawImage(src, 0, 0);
+      let img;
+      try { img = g.getImageData(0, 0, w, h); } catch (e) { POSTER[key] = src; return src; }
+      const lut = buildRamp();
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const l = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+        const o = l * 3;
+        d[i] = lut[o];
+        d[i + 1] = lut[o + 1];
+        d[i + 2] = lut[o + 2];
+      }
+      g.putImageData(img, 0, 0);
+      POSTER[key] = c;
+      return c;
+    }
+    function plate(im, key) {
+      const c = poster(im, key);
+      if (c && c !== im && c.width) {
+        c.complete = true;
+        c.naturalWidth = c.width;
+        c.naturalHeight = c.height;
+      }
+      return c || im;
+    }
     const tinted = {};
     function tint(src, key, color) {
       if (tinted[key]) return tinted[key];
@@ -19226,10 +19279,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     }
     function drawBackdrop() {
-      const b = ART.bg;
-      if (!ok(b)) return;
+      const b = poster(ART.bg, "bg");
+      if (!b) return;
       const bh = 322;
-      const bw = bh * (b.naturalWidth / b.naturalHeight);
+      const bw = bh * ((b.naturalWidth || b.width) / (b.naturalHeight || b.height));
       const off = -camX * 0.05;
       const first = Math.floor(off / bw) - 1;
       const last2 = Math.ceil((off + VW) / bw) + 1;
@@ -19299,7 +19352,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ctx.fillRect(0, 170, VW, VB - 170);
     }
     function drawCrackedWall(x2, y, w2, h2, hurt, seed) {
-      const L2 = ART.ledge2;
+      const L2 = plate(ART.ledge2, "ledge2");
       ctx.save();
       ctx.beginPath();
       ctx.rect(x2, y, w2, h2);
@@ -19427,7 +19480,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ctx.fillRect(x2 + w2 + 2, y + 4, 1.6, h2 - 8);
     }
     function drawLedge(x2, y, w2, h2) {
-      const L2 = ART.ledge2;
+      const L2 = plate(ART.ledge2, "ledge2");
       const pad = 9;
       const dw = w2 + pad * 2;
       const dh = ok(L2) ? dw * L2.naturalHeight / L2.naturalWidth * 1.45 : h2 + 12;
@@ -19437,7 +19490,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ctx.fillStyle = sh;
       ctx.fillRect(x2 + 10, y + dh * 0.5, w2 - 20, 30);
       {
-        const C2 = ART.corbel;
+        const C2 = plate(ART.corbel, "corbel");
         if (ok(C2)) {
           const cw = Math.min(30, dw * 0.13);
           const chh = cw * (C2.naturalHeight / C2.naturalWidth);
@@ -19476,7 +19529,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         drawLedge(x2, s.y, s.w, s.h);
       }
       {
-        const st3 = ART.stairs;
+        const st3 = plate(ART.stairs, "stairs");
         if (ok(st3)) {
           const props = [
             { x: 700, h: 106, flip: false },
@@ -19657,7 +19710,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ctx.globalCompositeOperation = "lighter";
           ctx.drawImage(glowSoft, x2 - 40, 196, 96, 96);
           ctx.restore();
-          const img = ART.shrine;
+          const img = plate(ART.shrine, "shrine");
           if (ok(img)) {
             const h2 = 152;
             const w2 = h2 * (img.naturalWidth / img.naturalHeight);
@@ -19677,7 +19730,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         const x2 = DOOR2.x - camX;
         if (x2 < VW + 200 && x2 > -200) {
-          const img = ART.door;
+          const img = plate(ART.door, "door");
           const h2 = 166;
           const w2 = ok(img) ? h2 * (img.naturalWidth / img.naturalHeight) : 74;
           if (ok(img)) ctx.drawImage(img, x2 + 37 - w2 / 2, 264 - h2, w2, h2);
@@ -19788,7 +19841,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       body();
       ctx.save();
       ctx.clip();
-      const L2 = ART.ledge2;
+      const L2 = plate(ART.ledge2, "ledge2");
       if (ok(L2)) {
         const th = 18;
         const tw = th * (L2.naturalWidth / L2.naturalHeight);
@@ -19875,7 +19928,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       shape();
       ctx.save();
       ctx.clip();
-      const L2 = ART.ledge2;
+      const L2 = plate(ART.ledge2, "ledge2");
       if (ok(L2)) {
         const th = 20;
         const tw = th * (L2.naturalWidth / L2.naturalHeight);
@@ -20549,8 +20602,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       ctx.globalAlpha = 1;
       {
-        const band = ART.fgBand;
-        const archImg = ART.fgArch;
+        const band = plate(ART.fgBand, "fgBand");
+        const archImg = plate(ART.fgArch, "fgArch");
         if (ok(band)) {
           const bh2 = 29;
           const bw2 = bh2 * (band.naturalWidth / band.naturalHeight);
