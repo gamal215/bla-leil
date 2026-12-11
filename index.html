@@ -5508,7 +5508,28 @@ body {
   font-size: 23px;
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
-</style></head><body><div id="root"></div><script>window.instinctFile={initialRoute:'/',route:function(){},asset:function(p){return p},request:function(){return Promise.reject(new Error('offline'))},live:false};</script><script>(() => {
+</style><script id="fillfix">(function(){
+  function fit(){
+    var c=document.querySelector('canvas'); if(!c) return;
+    var vw=window.innerWidth, vh=window.innerHeight;
+    c.style.width=vw+'px'; c.style.height=vh+'px'; c.style.maxWidth='none'; c.style.borderRadius='0'; c.style.touchAction='none';
+    c.style.position='fixed'; c.style.left='0'; c.style.top='0'; c.style.zIndex='0';
+    var p=c.parentElement;
+    while(p && p!==document.body){
+      var r=p.getBoundingClientRect();
+      if(r.height < vh-1 || r.width < vw-1 || getComputedStyle(p).overflow==='hidden'){
+        p.style.height=vh+'px'; p.style.maxHeight='none'; p.style.width=vw+'px'; p.style.maxWidth='none'; p.style.overflow='visible';
+      }
+      p=p.parentElement;
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+  function boot(){ setTimeout(fit,250); setTimeout(fit,1200); }
+  if(document.readyState!=='loading') boot(); else document.addEventListener('DOMContentLoaded',boot);
+  window.addEventListener('resize',function(){ setTimeout(fit,150); });
+  window.addEventListener('orientationchange',function(){ setTimeout(fit,300); });
+})();</script>
+</head><body><div id="root"></div><script>window.instinctFile={initialRoute:'/',route:function(){},asset:function(p){return p},request:function(){return Promise.reject(new Error('offline'))},live:false};</script><script>(() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -20668,7 +20689,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         VH = H2;
         VW = Math.round(H2 * ar2);
       }
-      camY = Math.min(0, 260 - 0.78 * VH);
+      camY = Math.min(0, 197 - 0.55 * VH);
       VTOP = camY;
       VB = camY + VH;
     }
