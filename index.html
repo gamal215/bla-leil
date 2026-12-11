@@ -20683,8 +20683,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       canvas.height = Math.round(cssH * dpr);
       const ar2 = cssW / cssH;
       if (ar2 <= W3 / H2) {
-        VW = W3;
-        VH = Math.round(W3 / ar2);
+        VH = Math.min(Math.round(W3 / ar2), 520);
+        VW = Math.round(VH * ar2);
       } else {
         VH = H2;
         VW = Math.round(H2 * ar2);
