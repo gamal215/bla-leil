@@ -5141,7 +5141,7 @@ body {
 }
 .nl-help {
   position: absolute;
-  top: -4px;
+  top: 4px;
   left: 80px;
   width: 30px;
   height: 26px;
@@ -5156,7 +5156,7 @@ body {
 }
 .nl-sound {
   position: absolute;
-  top: -4px;
+  top: 4px;
   left: 8px;
   padding: 4px 10px;
   border-radius: 12px;
@@ -5349,11 +5349,11 @@ body {
     bottom: 76px;
   }
   .nl-sound {
-    top: -2px;
+    top: 4px;
     left: 6px;
   }
   .nl-help {
-    top: -2px;
+    top: 4px;
     left: 78px;
   }
 }
@@ -19185,6 +19185,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       sg.addColorStop(1, "rgba(46,60,100,0.88)");
       g.fillStyle = sg;
       g.fillRect(0, 0, c.width, c.height);
+      const bg2 = g.createLinearGradient(0, c.height * 0.78, 0, c.height);
+      bg2.addColorStop(0, "rgba(128,128,128,0)");
+      bg2.addColorStop(1, "rgba(176,156,124,0.55)");
+      g.fillStyle = bg2;
+      g.fillRect(0, c.height * 0.78, c.width, c.height * 0.22);
       const ng = g.createLinearGradient(0, 0, 0, c.height * 0.34);
       ng.addColorStop(0, "rgba(22,26,48,0.88)");
       ng.addColorStop(0.6, "rgba(70,74,98,0.36)");
@@ -19241,10 +19246,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     function drawSky() {
       const g = ctx.createLinearGradient(0, VTOP, 0, VB);
-      g.addColorStop(0, "#090807");
-      g.addColorStop(0.38, "#131110");
-      g.addColorStop(0.72, "#1d1812");
-      g.addColorStop(1, "#171410");
+      g.addColorStop(0, "#080a14");
+      g.addColorStop(0.34, "#0e1120");
+      g.addColorStop(0.66, "#161620");
+      g.addColorStop(0.86, "#1e1a18");
+      g.addColorStop(1, "#241d16");
       ctx.fillStyle = g;
       ctx.fillRect(0, VTOP, VW, VH);
       if (VTOP > -8) return;
@@ -19277,6 +19283,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ctx.fillStyle = "rgba(233,225,203," + (0.08 + rs2() * 0.32).toFixed(3) + ")";
         ctx.fillRect(sx, sy, sr, sr);
       }
+      const spanTop = VTOP, spanH = Math.max(40, -10 - VTOP);
+      const cs = rnd(1531);
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const cy = spanTop + spanH * (0.3 + cs() * 0.5);
+        const cx = cs() * VW;
+        const rw = VW * (0.42 + cs() * 0.55);
+        const rh = 7 + cs() * 9;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(1, rh / rw);
+        const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, rw / 2);
+        cg.addColorStop(0, "rgba(146,152,178,0.09)");
+        cg.addColorStop(0.6, "rgba(140,146,172,0.04)");
+        cg.addColorStop(1, "rgba(140,146,172,0)");
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(0, 0, rw / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      const hz = ctx.createLinearGradient(0, spanTop + spanH * 0.42, 0, spanTop + spanH);
+      hz.addColorStop(0, "rgba(255,176,110,0)");
+      hz.addColorStop(0.7, "rgba(255,170,104,0.1)");
+      hz.addColorStop(1, "rgba(255,198,142,0.18)");
+      ctx.fillStyle = hz;
+      ctx.fillRect(0, spanTop, VW, spanH);
     }
     function drawBackdrop() {
       const b = poster(ART.bg, "bg");
@@ -20305,7 +20339,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       for (let i = 0; i < 3; i++) {
         const x2 = VW - 96 - i * 21;
-        const y = VTOP + 24;
+        const y = VTOP + 48;
         const owned = i === 0 ? hasDream : i === 1 ? hasIron : hasTime;
         const col = i === 0 ? C.nightPale : i === 1 ? C.gold : "#B9C6D8";
         crescent(x2, y, 7.5);
@@ -20325,7 +20359,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       for (let i = 0; i < maxHp; i++) {
         const x2 = 18 + i * 16;
-        const y = VTOP + 24;
+        const y = VTOP + 48;
         heartPath(x2, y, 5.4);
         if (i < P2.hp) {
           ctx.fillStyle = C.rust;
@@ -20419,10 +20453,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       for (let i = 0; i < found; i++) {
         const x2 = 18 + maxHp * 16 + 6 + i * 11;
         ctx.beginPath();
-        ctx.moveTo(x2, VTOP + 18);
-        ctx.lineTo(x2 + 4, VTOP + 22);
-        ctx.lineTo(x2, VTOP + 26);
-        ctx.lineTo(x2 - 4, VTOP + 22);
+        ctx.moveTo(x2, VTOP + 42);
+        ctx.lineTo(x2 + 4, VTOP + 46);
+        ctx.lineTo(x2, VTOP + 50);
+        ctx.lineTo(x2 - 4, VTOP + 46);
         ctx.closePath();
         ctx.fillStyle = C.gold;
         ctx.fill();
@@ -20434,9 +20468,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ctx.textAlign = "left";
       ctx.globalAlpha = 0.78;
       ctx.fillStyle = "rgba(9,8,6,0.6)";
-      ctx.fillText("\u0623\u0633\u0631\u0627\u0631 " + arNum(secretsFound) + "/" + arNum(WALLS.length), 18.6, VTOP + 41.4);
+      ctx.fillText("\u0623\u0633\u0631\u0627\u0631 " + arNum(secretsFound) + "/" + arNum(WALLS.length), 18.6, VTOP + 69.4);
       ctx.fillStyle = C.bone;
-      ctx.fillText("\u0623\u0633\u0631\u0627\u0631 " + arNum(secretsFound) + "/" + arNum(WALLS.length), 18, VTOP + 41);
+      ctx.fillText("\u0623\u0633\u0631\u0627\u0631 " + arNum(secretsFound) + "/" + arNum(WALLS.length), 18, VTOP + 69);
       ctx.globalAlpha = 1;
       if (hintT > 0) {
         ctx.font = "16px 'Amiri Game', system-ui, sans-serif";
@@ -20630,19 +20664,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         drawBridge();
         {
           const dz = ctx.createLinearGradient(0, 300, 0, VB + 8);
-          dz.addColorStop(0, "rgba(8,7,6,0)");
-          dz.addColorStop(0.5, "rgba(8,7,6,0.26)");
-          dz.addColorStop(1, "rgba(5,4,3,0.62)");
+          dz.addColorStop(0, "rgba(10,8,6,0)");
+          dz.addColorStop(0.55, "rgba(10,8,6,0.2)");
+          dz.addColorStop(1, "rgba(6,5,4,0.46)");
           ctx.fillStyle = dz;
           ctx.fillRect(0, 300, VW, VB + 8 - 300);
         }
         {
-          const lip = ctx.createLinearGradient(0, 296, 0, 312);
+          const lip = ctx.createLinearGradient(0, 292, 0, 316);
           lip.addColorStop(0, "rgba(255,206,140,0)");
-          lip.addColorStop(0.45, "rgba(255,206,140,0.22)");
+          lip.addColorStop(0.42, "rgba(255,206,140,0.38)");
           lip.addColorStop(1, "rgba(255,190,120,0)");
           ctx.fillStyle = lip;
-          ctx.fillRect(0, 296, VW, 16);
+          ctx.fillRect(0, 292, VW, 24);
         }
         {
           const period = 430;
@@ -20725,6 +20759,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ctx.fillStyle = "#080706";
         ctx.fillRect(0, VB - 5, VW, 7);
       }
+      {
+        const fgTop = 288;
+        const fgH = Math.max(10, VB + 8 - fgTop);
+        const lg = ctx.createLinearGradient(0, fgTop, 0, VB + 8);
+        lg.addColorStop(0, "rgba(255,206,150,0.32)");
+        lg.addColorStop(0.13, "rgba(216,168,112,0.22)");
+        lg.addColorStop(0.5, "rgba(128,126,148,0.17)");
+        lg.addColorStop(1, "rgba(94,112,160,0.24)");
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.fillStyle = lg;
+        ctx.fillRect(0, fgTop, VW, fgH);
+        ctx.restore();
+      }
       if (grainPat) {
         ctx.globalAlpha = 0.5;
         ctx.fillStyle = grainPat;
@@ -20748,10 +20796,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ctx.globalAlpha = 1;
         }
       }
-      const vg = ctx.createRadialGradient(VW / 2, VTOP + VH * 0.46, Math.max(VW, VH) * 0.16, VW / 2, VTOP + VH * 0.46, Math.max(VW, VH) * 0.72);
+      const vg = ctx.createRadialGradient(VW / 2, VTOP + VH * 0.44, Math.max(VW, VH) * 0.18, VW / 2, VTOP + VH * 0.44, Math.max(VW, VH) * 0.95);
       vg.addColorStop(0, "rgba(20,17,13,0)");
-      vg.addColorStop(0.55, "rgba(20,17,13,0.34)");
-      vg.addColorStop(1, "rgba(16,14,11,0.86)");
+      vg.addColorStop(0.55, "rgba(20,17,13,0.2)");
+      vg.addColorStop(1, "rgba(16,14,11,0.6)");
       ctx.fillStyle = vg;
       ctx.fillRect(0, VTOP, VW, VH);
       drawLight();
