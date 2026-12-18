@@ -5546,6 +5546,13 @@ body {
   window.addEventListener('resize',function(){ setTimeout(fit,150); });
   window.addEventListener('orientationchange',function(){ setTimeout(fit,300); });
 })();</script>
+<style id="neon-rain-grade">
+/* NEON RAIN grade: cold night base over the painted scene, warm focals kept low, magenta accents in the UI */
+.nl-canvas{filter:saturate(.62) brightness(1.02) contrast(1.04)}
+.nl-game::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:#07253F;mix-blend-mode:color;opacity:.50}
+.nl-start-btn{border-color:#F85080 !important;color:#ECE8C6 !important}
+</style>
 </head><body><div id="root"></div><script>window.instinctFile={initialRoute:'/',route:function(){},asset:function(p){return p},request:function(){return Promise.reject(new Error('offline'))},live:false};</script><script>(() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
